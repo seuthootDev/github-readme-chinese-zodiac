@@ -71,6 +71,7 @@ Classic theme (the original vermilion & gold brush design):
 | `name` / `role` | Overrides (auto by default) |
 | `width` | `240`–`900`, default **`360`** |
 | `theme` | `cute` (default) — pastel sticker card · `classic` — original vermilion & gold brush card |
+| `cache_seconds` | Cache the card longer: `14400` (4 h, default) – `86400` (1 day); smaller or invalid values keep the default |
 | `glow` | `1` / `true` — cute: sparkles twinkle around the character · classic: soft halo + twinkle on the large hanzi (default off; best when opening the SVG URL directly — GitHub Camo is a still frame) |
 
 ### Year mark (本命年)

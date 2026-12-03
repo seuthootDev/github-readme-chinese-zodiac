@@ -10,7 +10,7 @@ import { dailyForecast } from "../src/lib/forecast.js";
 import { yearMarkFor } from "../src/lib/ganzhi.js";
 import { renderZodiacCard, resolveTheme } from "../src/render/card.js";
 
-function sendSvg(res, svg, cacheSeconds = 14400) {
+function sendSvg(res, svg, cacheSeconds = MIN_CACHE_SECONDS) {
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
   res.setHeader(
     "Cache-Control",
@@ -52,6 +52,7 @@ export default async function handler(req, res) {
     const width = parseWidth(url.searchParams.get("width"));
     const glow = parseFlag(url.searchParams.get("glow"));
     const theme = resolveTheme(url.searchParams.get("theme"));
+    const cacheSeconds = parseCacheSeconds(url.searchParams.get("cache_seconds"));
 
     if (!username) {
       return sendErrorSvg(res, 400, "Missing ?username= parameter");
@@ -91,7 +92,7 @@ export default async function handler(req, res) {
       meta: { source, width, glow, theme, yearMark: yearMarkFor(zodiac.id) },
     });
 
-    return sendSvg(res, svg);
+    return sendSvg(res, svg, cacheSeconds);
   } catch (err) {
     const status = err.statusCode || 500;
     console.error("[card]", err.message || err);
@@ -121,6 +122,17 @@ function parseWidth(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return undefined;
   return Math.max(240, Math.min(900, Math.round(n)));
+}
+
+const MIN_CACHE_SECONDS = 14400; // 4 hours (default)
+const MAX_CACHE_SECONDS = 86400; // 1 day
+
+/** Optional ?cache_seconds=14400..86400 — can only lengthen the default cache. */
+export function parseCacheSeconds(value) {
+  if (value == null || value === "") return MIN_CACHE_SECONDS;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return MIN_CACHE_SECONDS;
+  return Math.max(MIN_CACHE_SECONDS, Math.min(MAX_CACHE_SECONDS, Math.round(n)));
 }
 
 /** Optional ?glow=1 — twinkle/halo on the large hanzi only (default off). */
