@@ -83,6 +83,30 @@ function guessRole(languages) {
   return map[top] || "Software Dev";
 }
 
+/**
+ * Account lookup only (one REST call): confirms the user exists and returns
+ * the login as GitHub spells it. Used by /api/compat, which needs no repo stats.
+ */
+export async function fetchGitHubUser(username) {
+  if (process.env.DEMO_PROFILE === "1") {
+    const { username: login, name } = demoProfile(username);
+    return { username: login, name };
+  }
+  try {
+    const user = await gh(`/users/${encodeURIComponent(username)}`);
+    return { username: user.login, name: user.name || user.login };
+  } catch (err) {
+    // Local server only: keep design previews working after IP rate limit.
+    if (
+      process.env.LOCAL_DEV === "1" &&
+      (err.githubStatus === 403 || err.statusCode === 429)
+    ) {
+      return { username, name: username };
+    }
+    throw err;
+  }
+}
+
 export async function fetchGitHubProfile(username) {
   if (process.env.DEMO_PROFILE === "1") {
     console.warn(`[github] DEMO_PROFILE=1 — using mock profile for ${username}`);

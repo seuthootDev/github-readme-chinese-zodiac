@@ -101,6 +101,22 @@ describe("api/compat", () => {
     assert.equal(res.headers["Cache-Control"], "no-store");
   });
 
+  it("looks up each user with a single GitHub call", async () => {
+    delete process.env.DEMO_PROFILE;
+    const urls = [];
+    globalThis.fetch = async (url) => {
+      urls.push(String(url));
+      const login = String(url).split("/users/")[1];
+      return new Response(JSON.stringify({ login, name: null }), { status: 200 });
+    };
+    const res = await call("user1=alice&user2=bob&sign1=rat&sign2=ox");
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(urls.sort(), [
+      "https://api.github.com/users/alice",
+      "https://api.github.com/users/bob",
+    ]);
+  });
+
   it("reports an unknown user", async () => {
     delete process.env.DEMO_PROFILE;
     globalThis.fetch = async () => new Response("{}", { status: 404 });

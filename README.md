@@ -113,8 +113,8 @@ Put two developers side by side and see how their animals get along: both animal
 ```
 
 <p align="center">
-  <img src="https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger" width="420" alt="Pig and Tiger: secret friends" />
-  <img src="https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger&theme=classic" width="420" alt="Pig and Tiger: secret friends, classic theme" />
+  <img src="https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger" width="480" alt="Pig and Tiger: secret friends" />
+  <img src="https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger&theme=classic" width="480" alt="Pig and Tiger: secret friends, classic theme" />
 </p>
 
 | Param | Description |
@@ -122,7 +122,7 @@ Put two developers side by side and see how their animals get along: both animal
 | `user1` / `user2` | GitHub usernames (**required**); `@name` and profile URLs work too |
 | `birthdate1` / `birthdate2` | `YYYY-MM-DD` → animal year for that person |
 | `sign1` / `sign2` | Force that person's animal: `rat` … `pig` (wins over birthdate) |
-| `width` | `240`–`900`, default **`360`** |
+| `width` | `240`–`900`, default **`480`** (wider than the single card, since it holds two people) |
 | `theme` | `cute` (default) · `classic` |
 | `cache_seconds` | Same as the main card: `14400` (default) – `86400` |
 

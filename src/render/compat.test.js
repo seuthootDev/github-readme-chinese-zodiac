@@ -52,8 +52,8 @@ for (const theme of ["cute", "classic"]) {
       assert.equal(new Set(ids).size, ids.length);
     });
 
-    it("clamps width like the main card (default 360)", () => {
-      assert.match(render("rat", "ox", { theme }), /<svg width="360" height="192"/);
+    it("clamps width like the main card (default 480)", () => {
+      assert.match(render("rat", "ox", { theme }), /<svg width="480" height="256"/);
       assert.match(render("rat", "ox", { theme, width: 9999 }), /<svg width="900" height="480"/);
       assert.match(render("rat", "ox", { theme, width: 10 }), /<svg width="240" height="128"/);
     });

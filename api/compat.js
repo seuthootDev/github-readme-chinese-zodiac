@@ -1,4 +1,4 @@
-import { fetchGitHubProfile, friendlyErrorMessage } from "../src/lib/github.js";
+import { fetchGitHubUser, friendlyErrorMessage } from "../src/lib/github.js";
 import { resolveZodiac, validateZodiacParams } from "../src/lib/zodiac.js";
 import { normalizeUsername } from "../src/lib/username.js";
 import { compatibility } from "../src/lib/compat.js";
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
     const theme = resolveTheme(params.get("theme"));
     const cacheSeconds = parseCacheSeconds(params.get("cache_seconds"));
 
-    const profiles = await Promise.all(sides.map((s) => fetchGitHubProfile(s.username)));
+    const profiles = await Promise.all(sides.map((s) => fetchGitHubUser(s.username)));
     const [a, b] = sides.map((side, i) => {
       const login = profiles[i].username;
       const { zodiac, source } = resolveZodiac({

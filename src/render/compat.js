@@ -8,7 +8,7 @@ import { resolveTheme } from "./card.js";
 
 const WIDTH = 600;
 const HEIGHT = 320;
-const DEFAULT_DISPLAY_WIDTH = 360;
+const DEFAULT_DISPLAY_WIDTH = 480; // two people on one card: wider than the 360 single card
 const SIDES = [120, 480];
 
 const SOURCE_LABELS = { param: "by sign", birthdate: "by birth year", username: "by name-seed" };
