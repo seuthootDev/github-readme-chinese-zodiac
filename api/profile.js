@@ -1,4 +1,4 @@
-import { fetchGitHubProfile } from "../src/lib/github.js";
+import { fetchGitHubProfile, friendlyErrorMessage } from "../src/lib/github.js";
 import { resolveZodiac, validateZodiacParams } from "../src/lib/zodiac.js";
 import { normalizeUsername } from "../src/lib/username.js";
 
@@ -50,6 +50,7 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     const status = err.statusCode || 500;
-    return res.status(status).json({ error: err.message || "Unexpected error" });
+    console.error("[profile]", err.message || err);
+    return res.status(status).json({ error: friendlyErrorMessage(err) });
   }
 }
