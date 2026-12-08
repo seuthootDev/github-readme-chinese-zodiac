@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cardHandler from "../api/card.js";
 import profileHandler from "../api/profile.js";
+import compatHandler from "../api/compat.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
@@ -79,6 +80,14 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === "/api/profile") {
     await profileHandler(
       { method: req.method, url: `/api/profile${url.search}`, headers: req.headers },
+      createRes(res),
+    );
+    return;
+  }
+
+  if (url.pathname === "/api/compat") {
+    await compatHandler(
+      { method: req.method, url: `/api/compat${url.search}`, headers: req.headers },
       createRes(res),
     );
     return;

@@ -9,6 +9,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import animals from "../src/data/animals.js";
 import { STAT_LABELS } from "../src/lib/stats.js";
+import { RELATIONS, ELEMENT_RELATIONS } from "../src/lib/compat.js";
+
+/** Compatibility card: relation (六合 …) and element (相生 …) hanzi. */
+const COMPAT_HANZI = [...Object.values(RELATIONS), ...Object.values(ELEMENT_RELATIONS)]
+  .map((r) => r.hanzi)
+  .join("");
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "../src/data/embedded-fonts.js");
@@ -38,6 +44,7 @@ const STATIC_UI = [
   "印",
   // Year mark ribbon: heavenly stems + 年 (see src/lib/ganzhi.js)
   "甲乙丙丁戊己庚辛壬癸年",
+  COMPAT_HANZI,
   "—",
   "–",
   "’",
@@ -95,6 +102,7 @@ function collectHanziText() {
   }
   // Year mark sash: heavenly stems (see src/lib/ganzhi.js)
   for (const c of "甲乙丙丁戊己庚辛壬癸") chars.add(c);
+  for (const c of COMPAT_HANZI) chars.add(c);
   return [...chars].sort().join("");
 }
 

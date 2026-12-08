@@ -104,6 +104,43 @@ The year switches on Feb 4 (立春), the same boundary used for `birthdate`.
 
 Sister project (Western zodiac): [github-readme-zodiac](https://github.com/seuthootDev/github-readme-zodiac)
 
+## Compatibility card
+
+Put two developers side by side and see how their animals get along: both animals, the traditional relation between them, a 0–100 score and a one-liner.
+
+```md
+[![Zodiac compatibility](https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger)](https://github.com/seuthootDev/github-readme-chinese-zodiac)
+```
+
+<p align="center">
+  <img src="https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger" width="420" alt="Pig and Tiger: secret friends" />
+  <img src="https://github-readme-chinese-zodiac.vercel.app/api/compat?user1=seuthootDev&user2=torvalds&birthdate1=1995-04-24&sign2=tiger&theme=classic" width="420" alt="Pig and Tiger: secret friends, classic theme" />
+</p>
+
+| Param | Description |
+|-------|-------------|
+| `user1` / `user2` | GitHub usernames (**required**); `@name` and profile URLs work too |
+| `birthdate1` / `birthdate2` | `YYYY-MM-DD` → animal year for that person |
+| `sign1` / `sign2` | Force that person's animal: `rat` … `pig` (wins over birthdate) |
+| `width` | `240`–`900`, default **`360`** |
+| `theme` | `cute` (default) · `classic` |
+| `cache_seconds` | Same as the main card: `14400` (default) – `86400` |
+
+Without a birthdate or sign, each person gets the same name-seeded animal as on their own card.
+
+**How the score works.** The relation between the two animals sets the base, then their fixed elements (五行) nudge it:
+
+| Relation | Pairs | Base |
+|----------|-------|------|
+| 六合 Secret Friends | rat-ox, tiger-pig, rabbit-dog, dragon-rooster, snake-monkey, horse-goat | 90 |
+| 三合 Trine Allies | rat-dragon-monkey, ox-snake-rooster, tiger-horse-dog, rabbit-goat-pig | 82 |
+| 同肖 Twin Signs | same animal | 70 |
+| 平和 Neutral | everything else | 58 |
+| 相害 Hidden Friction | rat-goat, ox-horse, tiger-snake, rabbit-dragon, dog-rooster, monkey-pig | 38 |
+| 六冲 Opposites | rat-horse, ox-goat, tiger-monkey, rabbit-rooster, dragon-dog, snake-pig | 28 |
+
+Elements: 相生 generating (e.g. Wood feeds Fire) **+6**, 比和 same element **+3**, 相克 overcoming (e.g. Water douses Fire) **−6**. So scores range from 22 (rat + horse) to 96 (dragon + rooster, pig + tiger). It is all for fun.
+
 ---
 
 ## Bonus: pin it as a Gist

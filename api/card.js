@@ -10,7 +10,7 @@ import { dailyForecast } from "../src/lib/forecast.js";
 import { yearMarkFor } from "../src/lib/ganzhi.js";
 import { renderZodiacCard, resolveTheme } from "../src/render/card.js";
 
-function sendSvg(res, svg, cacheSeconds = MIN_CACHE_SECONDS) {
+export function sendSvg(res, svg, cacheSeconds = MIN_CACHE_SECONDS) {
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
   res.setHeader(
     "Cache-Control",
@@ -19,7 +19,7 @@ function sendSvg(res, svg, cacheSeconds = MIN_CACHE_SECONDS) {
   res.status(200).send(svg);
 }
 
-function sendErrorSvg(res, status, message) {
+export function sendErrorSvg(res, status, message) {
   // Safety net: one 14px line fits ~60 chars inside the 600px card
   let text = String(message);
   if (text.length > 60) text = `${text.slice(0, 59)}…`;
@@ -117,7 +117,7 @@ function sanitizeText(value, maxLen) {
 }
 
 /** Optional ?width=240..900 (default handled in renderer = 360). */
-function parseWidth(value) {
+export function parseWidth(value) {
   if (value == null || value === "") return undefined;
   const n = Number(value);
   if (!Number.isFinite(n)) return undefined;

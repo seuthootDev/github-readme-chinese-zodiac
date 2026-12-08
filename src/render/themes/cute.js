@@ -36,7 +36,7 @@ function fitFontSize(text, maxWidth, base, em = 0.56) {
 const CJK = /[ᄀ-ᇿ⺀-鿿가-힯豈-﫿＀-￯]/;
 
 /** Rough rendered width: CJK ≈ 1em (system fallback), M/W ≈ 0.92em, other capitals ≈ 0.68em, m/w ≈ 0.8em, rest ≈ 0.55em. */
-function textWidth(text, px) {
+export function textWidth(text, px) {
   let em = 0;
   for (const ch of String(text)) {
     if (CJK.test(ch)) em += 1;
@@ -49,12 +49,12 @@ function textWidth(text, px) {
 }
 
 /** Fredoka's precomposed ī (U+012B) misplaces its macron; dotless ı + U+0304 renders correctly. */
-function displayPinyin(pinyin) {
+export function displayPinyin(pinyin) {
   return String(pinyin || "").replace(/ī/g, "ı̄");
 }
 
 /** Longest prefix (plus "…") that fits maxWidth. */
-function fitText(text, px, maxWidth) {
+export function fitText(text, px, maxWidth) {
   const s = String(text ?? "").trim();
   if (textWidth(s, px) <= maxWidth) return s;
   const chars = Array.from(s);
