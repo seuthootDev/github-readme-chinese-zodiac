@@ -25,7 +25,6 @@ SVG card hanzi / vermilion styling is a separate track; the pin seal is the pain
 - **Alternate card designs** — SVG layouts, palettes, animal motifs
 - **Copy & flavor text** — animal titles, descriptions, taglines
 - **Role / identity mapping** — better auto-roles, animal-flavored suggestions
-- **Birth-year accuracy** — finer Chinese New Year boundary tables
 - **Pin (Gist) presentation** — seal alignment (above), clearer 5-line pins, safer monospace art
 - **Docs & DX** — Action setup, examples, translations
 

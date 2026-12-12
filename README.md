@@ -81,7 +81,7 @@ When your card's animal rules the current year, it gets a special mark automatic
 - **cute:** a corner sash (`2026 · 丙午`) and a `RED HORSE YEAR` header
 - **classic:** a hanging ribbon with 丙午年 and a gold tassel
 
-The year switches on Feb 4 (立春), the same boundary used for `birthdate`.
+The year switches on Feb 4 (立春). This differs from `birthdate`, which uses the Lunar New Year date.
 
 ### Animals (`sign=` param)
 
@@ -100,7 +100,7 @@ The year switches on Feb 4 (立春), the same boundary used for `birthdate`.
 | `dog` | 🐕 Dog |
 | `pig` | 🐷 Pig |
 
-**Birthdate → animal** uses the birth **year** (simple pre–Feb 4 → previous year approximation). No birthdate → deterministic animal from username hash.
+**Birthdate → animal** uses the Lunar New Year date: a birthdate before that year's Lunar New Year counts as the previous animal year (table for 1920–2050 from the Hong Kong Observatory; other years switch on Feb 4). No birthdate → deterministic animal from username hash.
 
 Sister project (Western zodiac): [github-readme-zodiac](https://github.com/seuthootDev/github-readme-zodiac)
 
