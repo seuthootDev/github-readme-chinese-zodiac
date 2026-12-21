@@ -108,7 +108,8 @@ function escapeAttr(str) {
     .replace(/"/g, "&quot;");
 }
 
-function sanitizeText(value, maxLen) {
+/** Display text from a query param: no control characters, trimmed, at most maxLen long. */
+export function sanitizeText(value, maxLen) {
   if (value == null || value === "") return "";
   return String(value)
     .replace(/[\u0000-\u001f\u007f]/g, "")

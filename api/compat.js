@@ -4,23 +4,24 @@ import { normalizeUsername } from "../src/lib/username.js";
 import { compatibility } from "../src/lib/compat.js";
 import { renderCompatCard } from "../src/render/compat.js";
 import { resolveTheme } from "../src/render/card.js";
-import { sendSvg, sendErrorSvg, parseWidth, parseCacheSeconds } from "./card.js";
+import { sendSvg, sendErrorSvg, parseWidth, parseCacheSeconds, sanitizeText } from "./card.js";
 
 const LOGIN = /^[a-zA-Z0-9-]{1,39}$/;
 
-/** user1/sign1/birthdate1 (or …2) → validated input, or { error }. */
+/** user1/name1/sign1/birthdate1 (or …2) → validated input, or { error }. */
 function readSide(params, n) {
   const username = normalizeUsername(params.get(`user${n}`));
+  const display = sanitizeText(params.get(`name${n}`), 32);
   const sign = params.get(`sign${n}`) || undefined;
   const birthdate = params.get(`birthdate${n}`) || undefined;
   if (!username) return { error: `Missing ?user${n}= parameter` };
   if (!LOGIN.test(username)) return { error: `Invalid GitHub username (user${n})` };
   const paramError = validateZodiacParams({ birthdate, sign });
   if (paramError) return { error: paramError.replace(/^birthdate\b/, `birthdate${n}`) };
-  return { username, sign, birthdate };
+  return { username, display, sign, birthdate };
 }
 
-/** GET /api/compat?user1=&user2=[&sign1=&sign2=&birthdate1=&birthdate2=&width=&theme=&cache_seconds=] */
+/** GET /api/compat?user1=&user2=[&name1=&name2=&sign1=&sign2=&birthdate1=&birthdate2=&width=&theme=&cache_seconds=] */
 export default async function handler(req, res) {
   if (req.method && req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
@@ -46,7 +47,7 @@ export default async function handler(req, res) {
         birthdate: side.birthdate,
         sign: side.sign,
       });
-      return { login, zodiac, source };
+      return { login, display: side.display, zodiac, source };
     });
 
     const svg = renderCompatCard({

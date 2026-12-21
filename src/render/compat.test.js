@@ -52,6 +52,18 @@ for (const theme of ["cute", "classic"]) {
       assert.equal(new Set(ids).size, ids.length);
     });
 
+    it("shows the display name, keeping the login in the label and ids", () => {
+      const a = { login: "alice", display: "A<li>ce", zodiac: getSignById("rat"), source: "param" };
+      const b = { login: "bob", display: "W".repeat(32), zodiac: getSignById("ox"), source: "param" };
+      const svg = renderCompatCard({ a, b, result: compatibility(a.zodiac, b.zodiac), meta: { theme } });
+      assertBalancedTags(svg);
+      assert.match(svg, />A&lt;li&gt;ce</);
+      assert.doesNotMatch(svg, />(alice|bob)</);
+      assert.match(svg, />W+…</); // too wide for its side
+      assert.match(svg, /<title>A&lt;li&gt;ce \(alice, Rat\) and W{32} \(bob, Ox\):/);
+      assert.match(svg, / id="azcc?-alice-rat-bob-ox-bg"/);
+    });
+
     it("clamps width like the main card (default 480)", () => {
       assert.match(render("rat", "ox", { theme }), /<svg width="480" height="256"/);
       assert.match(render("rat", "ox", { theme, width: 9999 }), /<svg width="900" height="480"/);

@@ -120,6 +120,7 @@ Put two developers side by side and see how their animals get along: both animal
 | Param | Description |
 |-------|-------------|
 | `user1` / `user2` | GitHub usernames (**required**); `@name` and profile URLs work too |
+| `name1` / `name2` | Name shown instead of the GitHub login (up to 32 characters) |
 | `birthdate1` / `birthdate2` | `YYYY-MM-DD` → animal year for that person |
 | `sign1` / `sign2` | Force that person's animal: `rat` … `pig` (wins over birthdate) |
 | `width` | `240`–`900`, default **`480`** (wider than the single card, since it holds two people) |

@@ -18,9 +18,14 @@ function svgSize(width) {
   return { displayWidth, displayHeight: Math.round((displayWidth / WIDTH) * HEIGHT) };
 }
 
+/** "alice (Rat)", or "Alice (alice, Rat)" when a display name replaces the login on the card. */
+function sideLabel({ login, display, zodiac }) {
+  return display ? `${display} (${login}, ${zodiac.sign})` : `${login} (${zodiac.sign})`;
+}
+
 function openSvg({ a, b, result, width }) {
   const { displayWidth, displayHeight } = svgSize(width);
-  const label = `${a.login} (${a.zodiac.sign}) and ${b.login} (${b.zodiac.sign}): ${result.relation.name}, ${result.score}/100`;
+  const label = `${sideLabel(a)} and ${sideLabel(b)}: ${result.relation.name}, ${result.score}/100`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="${displayWidth}" height="${displayHeight}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(label)}">
   <title>${escapeXml(label)}</title>`;
@@ -48,7 +53,7 @@ function cuteSide(side, cx) {
   const hanzi = escapeXml(zodiac.hanzi || zodiac.earthlyBranch || "");
   const def = cuteAnimals[zodiac.id];
   const scale = 1.05;
-  const login = fitText(side.login, 17, 200);
+  const login = fitText(side.display || side.login, 17, 200);
   const sub = `${zodiac.element} · ${SOURCE_LABELS[side.source] || SOURCE_LABELS.username}`;
   return `<g class="side side-${escapeXml(zodiac.id)}">
     <text x="${cx}" y="196" text-anchor="middle" font-size="170" fill="${c.mid}" font-family="${FONT_HANZI}">${hanzi}</text>
@@ -139,7 +144,7 @@ function classicSide(side, cx, uid) {
     </mask>
     <rect x="${cx - 80}" y="${cy - 80}" width="160" height="160" fill="${colors.accent}" opacity="0.16" mask="url(#${uid}-${zodiac.id}-${cx})"/>`
     : "";
-  const login = fitText(side.login, 22, 190);
+  const login = fitText(side.display || side.login, 22, 190);
   return `<g class="side side-${escapeXml(zodiac.id)}">
     ${watermark}
     <circle cx="${cx}" cy="${cy}" r="58" fill="${colors.accent}" opacity="0.06"/>
@@ -224,7 +229,8 @@ ${EMBEDDED_FONT_CSS}
 
 /**
  * Compatibility card for two developers.
- * @param {{ a: { login: string, zodiac: object, source?: string }, b: { login: string, zodiac: object, source?: string },
+ * @param {{ a: { login: string, display?: string, zodiac: object, source?: string },
+ *   b: { login: string, display?: string, zodiac: object, source?: string },
  *   result: { relation: object, element: object|null, score: number }, meta?: { width?: number, theme?: string } }} input
  */
 export function renderCompatCard({ a, b, result, meta = {} }) {

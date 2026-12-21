@@ -72,6 +72,23 @@ describe("api/compat", () => {
     assert.match(res.body, /平和/);
   });
 
+  it("shows name1/name2 instead of the login, per side", async () => {
+    const res = await call("user1=alice&user2=bob&sign1=rat&sign2=ox&name1=Seunghoon");
+    assert.equal(res.statusCode, 200);
+    assert.match(res.body, />Seunghoon</);
+    assert.doesNotMatch(res.body, />alice</);
+    assert.match(res.body, />bob</);
+    assert.match(res.body, /aria-label="Seunghoon \(alice, Rat\) and bob \(Ox\):/);
+  });
+
+  it("strips control characters from names, caps them at 32 and ignores blank ones", async () => {
+    let res = await call(`user1=alice&user2=bob&sign1=rat&sign2=ox&name1=%00%1FMo%0Ana%7F&name2=${"x".repeat(50)}`);
+    assert.match(res.body, />Mona</);
+    assert.ok(res.body.includes(` and ${"x".repeat(32)} (bob, Ox):`));
+    res = await call("user1=alice&user2=bob&name1=%20%0A");
+    assert.match(res.body, />alice</);
+  });
+
   it("errors when a user is missing or invalid", async () => {
     let res = await call("user1=alice");
     assert.equal(res.statusCode, 400);
