@@ -6,26 +6,22 @@ Sister project (Western zodiac): [github-readme-zodiac](https://github.com/seuth
 
 ## Help wanted: pinned Gist polish (highest priority)
 
-The **SVG README card** is in good shape. The **pinned Gist** path works end-to-end, but the **ASCII / seal presentation is not yet at the quality we want to call “done.”** That is intentional transparency for future contributors — not a blocker for using Pins.
-
-Known gap:
-
-- **Hanzi seal / emblem breaks in monospace.** The right-column stamp in [`src/gist/emblem.js`](src/gist/emblem.js) mixes box-drawing frames with CJK (地支 + 生肖). On GitHub Pins and many monospace fonts, wide characters throw alignment off — boxes look warped, padding uneven, or “broken.” We want a seal that stays crisp in the ~5-line pin preview across common fonts.
+The **SVG README card** is in good shape. The **pinned Gist** path works end-to-end, and its Hanzi seal now uses ASCII-only caps with the 地支 / 生肖 rows on their own borderless lines, so wide CJK glyphs can't warp the ~5-line pin preview in monospace.
 
 What helps most:
 
-1. Redesign frames / spacing (or a different emblem grammar) so CJK + ASCII align reliably
-2. Preview with `npm run preview:gists` (and the PDF/HTML under `docs/`)
-3. Open a PR — even improving a few animals’ frames is welcome
+1. Preview with `npm run preview:gists` (and the PDF/HTML under `docs/`) and try the seal across monospace fonts
+2. Suggest clearer 5-line pin layouts or safer monospace art
+3. Open a PR — even small layout improvements are welcome
 
-SVG card hanzi / vermilion styling is a separate track; the pin seal is the pain point today.
+SVG card hanzi / vermilion styling is a separate track.
 
 ## Ideas we especially love
 
 - **Alternate card designs** — SVG layouts, palettes, animal motifs
 - **Copy & flavor text** — animal titles, descriptions, taglines
 - **Role / identity mapping** — better auto-roles, animal-flavored suggestions
-- **Pin (Gist) presentation** — seal alignment (above), clearer 5-line pins, safer monospace art
+- **Pin (Gist) presentation** — clearer 5-line pins, safer monospace art
 - **Docs & DX** — Action setup, examples, translations
 
 Open an issue first if you want to bounce an idea around.

@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { renderGistCard } from "./render.js";
+import { getPinEmblem } from "./emblem.js";
 
 const zodiac = {
   id: "rat",
@@ -41,5 +42,26 @@ describe("renderGistCard stats", () => {
     assert.match(text, /Craft\s+████████████\s+200/);
     assert.match(text, /Ingenuity\s+██████░░░░░░\s+100/);
     assert.match(text, /Insight\s+███░░░░░░░░░\s+50/);
+  });
+
+  it("keeps the complete 5-line seal on the right of the pin preview", () => {
+    const text = renderGistCard({
+      profile,
+      zodiac,
+      stats: {
+        builder: 200,
+        explorer: 100,
+        debugger: 50,
+        consistency: 1,
+        openSource: 1,
+      },
+    });
+    const pin = text.split("\n").slice(0, 5);
+    const emblem = getPinEmblem(zodiac);
+
+    assert.deepEqual(emblem, ["+------+", "   子", "   鼠", "+------+", "  生肖"]);
+    pin.forEach((line, index) => {
+      assert.ok(line.endsWith(emblem[index]), `pin line ${index + 1}: ${line}`);
+    });
   });
 });

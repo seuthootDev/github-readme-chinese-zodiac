@@ -164,14 +164,14 @@ Also: [docs/gist-pin-preview.html](docs/gist-pin-preview.html)
 Example pin body (Pig / 亥 — `birthdate=1995-04-24`):
 
 ```text
-🐷 PIG · Generous Collaborator        ╭────╮
-✨ seuthootDev · JUNG SEUNGHOON       │ 亥 │
-🌟   4  📦  37  👥   0                │ 猪 │
-Renown     █░░░░░░░░░░░   7%          ╰────╯
-Craft      █████████░░░  76%            生肖
+🐷 PIG · Generous Collaborator      {------}
+✨ seuthootDev · JUNG SEUNGHOON        亥
+🌟   4  📦  37  👥   0                猪
+Renown     █░░░░░░░░░░░    8        {------}
+Craft      █████████░░░  117          生肖
 ```
 
-> **Pin quality (help wanted).** Pins work, but the hanzi seal often misaligns in monospace (wide CJK vs box-drawing). SVG cards are the polished path today — see [CONTRIBUTING.md](CONTRIBUTING.md#help-wanted-pinned-gist-polish-highest-priority) if you want to improve `src/gist/emblem.js`.
+> **Crisp in monospace.** The pin's Hanzi seal uses ASCII-only caps with the 地支 / 生肖 rows on their own lines, so wide CJK glyphs can't warp the frame on GitHub Pins. See [CONTRIBUTING.md](CONTRIBUTING.md#help-wanted-pinned-gist-polish-highest-priority) for other ways to help polish the card and pin.
 
 #### How to put this on your profile Pins
 
@@ -258,8 +258,7 @@ npm run preview:gists
 ## Contributing
 
 Designs, copy, animal-flavored roles, better New Year tables — **welcome anytime.**  
-Highest-priority gap today: **pinned Gist hanzi seal alignment** (see [help wanted](CONTRIBUTING.md#help-wanted-pinned-gist-polish-highest-priority)).  
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for current help-wanted items and ground rules.
 
 ## Credits / attribution
 
